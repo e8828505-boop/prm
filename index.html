@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<title>CASE #0417 — CLASSIFIED ARCHIVE</title>
+<meta name="theme-color" content="#060708">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- noise / scanline overlay, always on top -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ SCENE 0 — BOOT ============ -->
+  <section class="scene active" id="scene-boot" data-scene="boot">
+    <div class="boot-wrap">
+      <div class="boot-logo">
+        <span class="boot-logo-bracket">[</span>A R C H I V E<span class="boot-logo-bracket">]</span>
+      </div>
+      <div class="terminal" id="boot-terminal"></div>
+      <div class="progress-row">
+        <div class="progress-track">
+          <div class="progress-fill" id="boot-progress"></div>
+        </div>
+        <span class="progress-pct" id="boot-pct">0%</span>
+      </div>
+      <button class="btn btn-ghost" id="btn-enter-archive" disabled>ВОЙТИ В АРХИВ</button>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 1 — DOSSIER COVER ============ -->
+  <section class="scene" id="scene-dossier" data-scene="dossier">
+    <div class="dossier">
+      <div class="dossier-stamp">СОВЕРШЕННО СЕКРЕТНО</div>
+      <div class="dossier-top">
+        <div class="dossier-field"><span>ДЕЛО №</span><b>0417-GF</b></div>
+        <div class="dossier-field"><span>СТАТУС</span><b class="blink-soft">ОТКРЫТО</b></div>
+      </div>
+
+      <div class="dossier-photo">
+        <img src="assets/duck-portrait.jpg" alt="Фото объекта (засекречено)">
+        <div class="photo-redact"></div>
+        <div class="photo-scan"></div>
+        <span class="photo-caption">ИЗОБРАЖЕНИЕ ЧАСТИЧНО ПОВРЕЖДЕНО</span>
+      </div>
+
+      <div class="dossier-field wide"><span>КОДОВОЕ ИМЯ</span><b>«ЗОЛОТОЕ ПЕРО»</b></div>
+      <div class="dossier-field wide"><span>НАБЛЮДЕНИЕ С</span><b>14.09</b></div>
+
+      <p class="dossier-brief">
+        Объект подозревается в организации масштабной финансовой операции
+        неизвестного назначения. Источник происхождения средств не установлен.
+        Перемещения капитала не поддаются стандартному анализу риска.
+      </p>
+      <p class="dossier-brief subtle">Допуск уровня 5 предоставлен автоматически по запросу приглашённого лица.</p>
+
+      <button class="btn btn-primary" id="btn-open-case" disabled>ОТКРЫТЬ ДЕЛО</button>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2 — FINANCIAL TRAIL ============ -->
+  <section class="scene" id="scene-financial" data-scene="financial">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="tag tag-red">АНАЛИЗ</span>
+        <h2>ФИНАНСОВЫЙ СЛЕД</h2>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart-canvas"></canvas>
+        <div class="chart-label">ДВИЖЕНИЕ КАПИТАЛА ОБЪЕКТА, 12 МЕС.</div>
+      </div>
+
+      <div class="ticker" id="ticker-list"></div>
+
+      <p class="panel-note" id="financial-note" style="opacity:0">
+        Подобных объёмов движения капитала система не фиксировала за всё время наблюдения.
+      </p>
+
+      <button class="btn btn-primary" id="btn-financial-next" disabled>ПРОДОЛЖИТЬ АНАЛИЗ</button>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 3 — EVIDENCE BOARD ============ -->
+  <section class="scene" id="scene-board" data-scene="board">
+    <div class="board-wrap">
+      <img src="assets/duck-board.jpg" alt="Доска расследования" class="board-img">
+      <div class="board-scan"></div>
+      <div class="board-overlay">
+        <div class="board-top">
+          <span class="tag tag-amber">ДОСКА РАССЛЕДОВАНИЯ</span>
+        </div>
+        <div class="board-bottom">
+          <div class="board-stamp" id="board-stamp">ВСЕ СВЯЗИ ВЕДУТ К ОДНОМУ ОБЪЕКТУ</div>
+          <button class="btn btn-primary" id="btn-board-next" disabled>ЗАПУСТИТЬ ДЕШИФРОВКУ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 4 — DECRYPTION / BREACH ============ -->
+  <section class="scene" id="scene-decrypt" data-scene="decrypt">
+    <div class="decrypt-wrap">
+      <div class="decrypt-head">ДЕШИФРОВКА ЛИЧНОСТИ ОБЪЕКТА</div>
+      <div class="decrypt-progress-track">
+        <div class="decrypt-progress-fill" id="decrypt-fill"></div>
+      </div>
+      <div class="decrypt-pct" id="decrypt-pct">00%</div>
+      <div class="decrypt-warnings" id="decrypt-warnings"></div>
+    </div>
+
+    <div class="breach-reveal" id="breach-reveal">
+      <img src="assets/duck-breach.jpg" alt="" class="breach-img">
+      <div class="breach-flash"></div>
+      <div class="breach-stamp">ЛИЧНОСТЬ ПОДТВЕРЖДЕНА</div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 5 — TWIST (BLACKOUT) ============ -->
+  <section class="scene" id="scene-twist" data-scene="twist">
+    <div class="twist-wrap" id="twist-wrap"></div>
+  </section>
+
+  <!-- ============ SCENE 6 — FINALE ============ -->
+  <section class="scene" id="scene-finale" data-scene="finale">
+    <canvas id="confetti-canvas"></canvas>
+    <img src="assets/duck-finale.jpg" alt="Утка-миллиардер в золотом дворце" class="finale-img">
+    <div class="finale-vignette"></div>
+
+    <div class="finale-content">
+      <div class="finale-kicker">ОПЕРАЦИЯ «ДЕНЬ РОЖДЕНИЯ» · РАССЕКРЕЧЕНО</div>
+      <h1 class="finale-title">С ДНЁМ<br>РОЖДЕНИЯ,<br><span>БРО!</span></h1>
+      <p class="finale-msg">
+        Пусть в этом году денег будет больше, чем ты сможешь потратить,
+        здоровья — с запасом на все безумные планы,
+        рядом — только настоящие друзья,
+        а удача подписывает с тобой контракт без срока действия. 🥂💰
+      </p>
+      <button class="btn btn-gold" id="btn-replay">ПЕРЕСМОТРЕТЬ ДЕЛО</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
